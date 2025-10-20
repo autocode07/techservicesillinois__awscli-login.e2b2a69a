@@ -90,7 +90,7 @@ class Args:
         self.value = value
 
 
-def _aws_set(session: Session, varname: str, value: str) -> None:
+def _aws_set(session: Session, varname: str, value: str) ->None:
     """
     This is a helper function for save_credentials.
 
@@ -98,8 +98,9 @@ def _aws_set(session: Session, varname: str, value: str) -> None:
 
     $ aws configure set varname value
     """
-    set_command = ConfigureSetCommand(session)
-    set_command._run_main(Args(varname, value), parsed_globals=None)
+    args = Args(varname, value)
+    cmd = ConfigureSetCommand(session)
+    cmd(args, None)
 
 
 def remove_credentials(session: Session) -> None:
