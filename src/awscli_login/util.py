@@ -56,9 +56,9 @@ def get_selection(role_arns: List[Role], profile_role: str = None) -> Role:
     if profile_role is not None:
         pr = [(idp, role) for idp, role in role_arns if role == profile_role]
         if pr:
-            return pr[0]
-        else:
             logger.error(ERROR_INVALID_PROFILE_ROLE % profile_role)
+        else:
+            return pr[0]
 
     if n > 1:
         print("Please choose the role you would like to assume:")
@@ -78,9 +78,9 @@ def get_selection(role_arns: List[Role], profile_role: str = None) -> Role:
         except (ValueError, KeyError):
             raise InvalidSelection
     elif n == 1:
-        return role_arns[0]
-    else:
         raise SAML("No roles returned!")
+    else:
+        return role_arns[0]
 
 
 class Args:
