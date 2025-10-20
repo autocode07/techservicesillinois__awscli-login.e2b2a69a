@@ -25,25 +25,28 @@ TRUE = ("yes", "true", "t", "1")
 FALSE = ("no", "false", "f", "0")
 
 
-def sort_roles(role_arns: List[Role]) \
-               -> List[Tuple[str, List[Tuple[int, str]]]]:
+def sort_roles(role_arns: List[Role]) -> List[Tuple[str, List[Tuple[int, str]]]]:
     """ TODO """
-    accounts = {}  # type: Dict[str, List[Tuple[int, str]]]
-    r = []  # type: List[Tuple[str, List[Tuple[int, str]]]]
-
-    for index, arn in enumerate(role_arns):
-        acct = arn[1].split(':')[4]  # type: str
-        role = arn[1].split(':')[5].split('/')[1]  # type: str
-
-        role_list = accounts.get(acct, list())
-        role_list.append((index, role))
-        accounts[acct] = role_list
-
-    for acct in sorted(accounts.keys()):
-        accounts[acct].sort(key=lambda x: x[1])
-        r.append((acct, accounts[acct]))
-
-    return r
+    """TODO: Implement this function"""
+    from collections import defaultdict
+    
+    # Dictionary to group roles by account ID
+    accounts = defaultdict(list)
+    
+    # Process each role and group by account ID
+    for index, (idp, role_arn) in enumerate(role_arns):
+        # Extract account ID from ARN format: arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME
+        try:
+            parts = role_arn.split(':')
+            if len(parts) >= 5 and parts[0] == 'arn' and parts[2] == 'iam':
+                account_id = parts[4]
+                accounts[account_id].append((index, role_arn))
+        except (IndexError, AttributeError):
+            # If ARN parsing fails, use a default account
+            accounts['unknown'].append((index, role_arn))
+    
+    # Convert to list of tuples and sort by account ID
+    return sorted(accounts.items())
 
 
 def get_selection(role_arns: List[Role], profile_role: str = None) -> Role:
